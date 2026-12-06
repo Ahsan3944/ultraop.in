@@ -297,52 +297,7 @@ function setupUPICopy() {
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', setupUPICopy);
 
-/* -------------------------
-   6. Firebase Comment Integration
--------------------------- */
-// Initialize Firebase (replace with your config)
-const firebaseConfig = {
-    apiKey: "AIzaSyAMMma4PBE8qIuuuxmfjldoS1pOrxJPjrQ",
-    authDomain: "ultraop-web.firebaseapp.com",
-    projectId: "ultraop-web",
-    storageBucket: "ultraop-web.appspot.com",
-    messagingSenderId: "549149061567",
-    appId: "1:549149061567:web:f571f50dd683d29044b10a",
-    measurementId: "G-PDPHKT7R3D",
-    databaseURL: "https://ultraop-web-default-rtdb.firebaseio.com/"
-};
-
-// Initialize Firebase
-firebase.initializeApp(firebaseConfig);
-const database = firebase.database();
-
-// Comment form submission
-document.getElementById('comment-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const message = document.getElementById('message').value.trim();
-    
-    if (name && email && message) {
-        // Save to Firebase
-        database.ref('comments').push({
-            name: name,
-            email: email,
-            message: message,
-            timestamp: firebase.database.ServerValue.TIMESTAMP
-        }).then(() => {
-            alert('Thank you for your comment!');
-            document.getElementById('comment-form').reset();
-        }).catch(error => {
-            console.error("Error saving comment:", error);
-            alert('There was an error submitting your comment. Please try again.');
-        });
-    } else {
-        alert('Please fill in all fields.');
-    }
-});
-
+/* Legacy Firebase contact writes disabled. Use premium.js mailto flow. */
 /* -------------------------
    7. Particle Background
 -------------------------- */
